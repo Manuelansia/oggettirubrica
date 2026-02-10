@@ -1,6 +1,3 @@
-let nome= `Francesca`
-let telefono= 123456789
-
 
 let rubrica = {
   listaContatti: [
@@ -18,12 +15,16 @@ let rubrica = {
 
       mostraunsolocontatto: function(nome){
         let contatto = rubrica.listaContatti.find(contatto => contatto.nome == nome)
-
         if(contatto){
             console.log(`contatto trovato: ${contatto.nome}: ${contatto.telefono}`);  
         }else{
             console.log(`contatto non trovato`);    
         }
+      },
+
+      aggiungiContatto: function(nome, telefono) {
+        this.listaContatti.push({ nome: nome, telefono: telefono });
+           console.log(`Contatto "${nome}" aggiunto con successo.`);
       },
 
       eliminareuncontatto: function(nome, numero){
@@ -48,10 +49,10 @@ let rubrica = {
     }
   }
 }
-
+  rubrica.aggiungiContatto('Federica', '1245859');
   rubrica.mostratuttiicontatti()
-//   rubrica.mostraunsolocontatto(`Paola`)
-//   rubrica.eliminareuncontatto(nome, number)
+  rubrica.mostraunsolocontatto(`Paola`)
+  rubrica.eliminareuncontatto(nome, number)
   rubrica.modificaContatto(`Nicola`, 1233)
   rubrica.mostratuttiicontatti()
   
